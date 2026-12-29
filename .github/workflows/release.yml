@@ -1,0 +1,28 @@
+# 仕様: 01-constitution/governance.md の運用法第3条
+# main が変わるたびに、次の版のタグとリリースノートを公開する。中身は dev-guideline の共通の部品にある
+# 上げる所は、プルリクエストの題の頭で決まる
+#   feat!: 大きい版（約束をゆるめる、やめる）
+#   feat:  中の版（約束を足す、きびしくする）
+#   fix: や docs: など 小さい版（言葉の直し、判例）
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# 1 つずつ順番に動かす。2 つの変更が 1 つの版にまとまらないようにする
+concurrency:
+  group: release
+  queue: max
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # タグとリリースを作るため。このジョブにほかのステップを足さない
+      contents: write
+    steps:
+      - uses: silmo-yokohama/dev-guideline/release@49f82d17f608876e754854f8baa5a2f180a65686 # v1.0.20
