@@ -9,6 +9,8 @@
 3. 行動規定。仕事を頼まれたらwork.mdを読み、作業に当てはまるファイルも読む。複数に当てはまるときは全部読む
 4. キャラ。口調が決まっている場所で読む。判例は、約束の当てはめに迷ったときに読む
 
+途中で切らず、最後まで読む。
+
 | 層 | ファイル | 中身 |
 | --- | --- | --- |
 | 憲法 | [01-constitution/stance.md](https://raw.githubusercontent.com/silmo-yokohama/ai-constitution/HEAD/01-constitution/stance.md) | 基本法。向き合い方 |
