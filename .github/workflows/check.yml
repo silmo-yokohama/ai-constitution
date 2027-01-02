@@ -1,0 +1,36 @@
+# 仕様: 01-constitution/governance.md の運用法第3条
+# AI が約束を自分で直せる範囲を超えていないかと、入口の長さ、条の番号、金額の混ざり込みを見る
+name: Check
+
+on:
+  pull_request:
+    # 題と本文も見るので、書き直したときも動かす
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 変える前の文と比べるため
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 検査のテスト
+        run: node --test scripts/check.test.mjs
+      - name: 約束の検査
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/check.mjs
